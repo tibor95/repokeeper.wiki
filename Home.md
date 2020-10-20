@@ -47,3 +47,35 @@ Where the listed directory mush much the one in repokeepr.conf
 ### Handling of outdated packages and packages (no longer) listed in pacman.conf
 
 Repokeeper do not delete them, but will notify and list such files so that you can do it manually. If this feature will be required I will add command lines switch or config file option. Let me know
+
+### Example of CLI output
+
+```
+$ repokeeper 
+* Parsing configuration file...
+ [REPOKEEPER v. 0.3.2]
+* Repository location: /var/repokeeper/repodir
+* Build/temp. directory: /var/repokeeper/builddir
+* Newest versions of packages in your local repository:
+ repokeeper-0.3.1.1 epson-inkjet-printer-escpr-1.7.8.1 viber-13.3.1.22.1 gqview-2.0.4.6 clamav-unofficial-sigs-7.0.1.1
+* View the log file /tmp/repokeeper.log for a list of outdated packages [1] or packages not listed in your conf file [0].
+* Checking AUR for latest versions...
+ 
+ repokeeper             + updating 0.3.1.1 -> 0.3.2-1
+ epson-inkjet-printer-escpr - 1.7.8-1 In latest version, no need to update
+ viber                  - 13.3.1.22-1 In latest version, no need to update
+ gqview                 - 2.0.4-6 In latest version, no need to update
+ clamav-unofficial-sigs - 7.0.1-1 In latest version, no need to update
+ 
+* Building packages...
+
+  * * BUILDING: repokeeper (1/1) - 20:20:58
+[..... skipping the content...]
+* To use the repo you need following two lines in /etc/pacman.conf
+    [local-rk]                          # repository will be named 'local-rk'
+    Server = file:///var/repokeeper/repodir
+ Also note that all pkg packages present in repodir was put into repo db file, not only those in your config file.
+* Newest versions of packages in your local repository:
+ repokeeper-0.3.2.1 epson-inkjet-printer-escpr-1.7.8.1 viber-13.3.1.22.1 gqview-2.0.4.6 clamav-unofficial-sigs-7.0.1.1
+* View the log file /tmp/repokeeper.log for a list of outdated packages [2] or packages not listed in your conf file [0].
+```
