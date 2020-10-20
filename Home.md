@@ -33,6 +33,17 @@ Note - above directories have to be writeable by a user who will be running repo
 
 Just run repokeeper, currently only -v switch is available.
 
+### pacman.conf entry
+
+To have the repo recognized and used by pacman, you need to have following entry:
+
+```
+[local-rk]
+SigLevel = Never
+Server = file:///var/repodir/
+```
+Where the listed directory mush much the one in repokeepr.conf
+
 ### Handling of outdated packages and packages (no longer) listed in pacman.conf
 
 Repokeeper do not delete them, but will notify and list such files so that you can do it manually. If this feature will be required I will add command lines switch or config file option. Let me know
