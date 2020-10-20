@@ -33,7 +33,7 @@ Note - above directories have to be writeable by a user who will be running repo
 
 Just run repokeeper, currently only -v switch is available.
 
-### pacman.conf entry
+### Configuring the repo in pacman.conf
 
 To have the repo recognized and used by pacman, you need to have following entry:
 
