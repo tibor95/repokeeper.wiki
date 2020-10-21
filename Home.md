@@ -50,7 +50,7 @@ To have the repo recognized and used by pacman, you need to have following entry
 SigLevel = Never
 Server = file:///var/repodir/
 ```
-Where the listed directory mush much the one in repokeepr.conf
+Where the listed directory must match the one in /etc/repokeeper.conf
 
 <br>
 
