@@ -4,7 +4,7 @@ Repokeeper is python script for Arch Linux that helps you to maintain you local 
 
 <br>
 
-### Let start with sample config file
+### Config file
 
 The config file, by now hardcoded as /etc/repokeeper.conf expects two sections: packages and options:
 
@@ -54,7 +54,7 @@ Where the listed directory must match the one in /etc/repokeeper.conf
 
 <br>
 
-### Handling of outdated packages and packages (no longer) listed in pacman.conf
+### Handling of outdated packages and packages not/no longer listed in pacman.conf
 
 Repokeeper do not delete them, but will notify and list such files so that you can do it manually. If this feature will be required I will add command lines switch or config file option. Let me know
 
