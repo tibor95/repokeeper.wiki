@@ -2,16 +2,20 @@
 
 Repokeeper is python script for Arch Linux that helps you to maintain you local repository, or more specifically to build latest AUR packages as listed in your config file, place them into repository folder and recreate repository index.
 
+<br>
+
 ### Let start with sample config file
+
+The config file, by now hardcoded as /etc/repokeeper.conf expects two sections: packages and options:
 
 ```
 #list your packages (one per line) below
 [packages]
 repokeeper
-
+package2
+package3
 
 [options]
-
 #permanent storage of generated packages [Edit and uncomment below]*
 #repodir=/var/localrepo
 
@@ -27,11 +31,15 @@ To start with repokeeper you need to do:
 * enable and define repodir and builddir. 
 * fill in aur packages in "packages" section
 
-Note - above directories have to be writeable by a user who will be running repokeeper - must not be a root. When installing the packages, you will run pacman -S as usual - with root, but for building a root credentials are not needed.
+Note - above directories have to be writeable by a user who will be running repokeeper - must not be a root. When installing the packages, you will run pacman -S as usual - as root, but for building a root credentials are not needed.
+
+<br>
 
 ### Command line use
 
 Just run repokeeper, currently only -v switch is available.
+
+<br>
 
 ### Configuring the repo in pacman.conf
 
@@ -44,9 +52,13 @@ Server = file:///var/repodir/
 ```
 Where the listed directory mush much the one in repokeepr.conf
 
+<br>
+
 ### Handling of outdated packages and packages (no longer) listed in pacman.conf
 
 Repokeeper do not delete them, but will notify and list such files so that you can do it manually. If this feature will be required I will add command lines switch or config file option. Let me know
+
+<br>
 
 ### Example of CLI output
 
