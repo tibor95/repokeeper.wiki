@@ -68,9 +68,6 @@ $ repokeeper
  [REPOKEEPER v. 0.3.2]
 * Repository location: /var/repokeeper/repodir
 * Build/temp. directory: /var/repokeeper/builddir
-* Newest versions of packages in your local repository:
- repokeeper-0.3.1.1 epson-inkjet-printer-escpr-1.7.8.1 viber-13.3.1.22.1 gqview-2.0.4.6 clamav-unofficial-sigs-7.0.1.1
-* View the log file /tmp/repokeeper.log for a list of outdated packages [1] or packages not listed in your conf file [0].
 * Checking AUR for latest versions...
  
  repokeeper             + updating 0.3.1.1 -> 0.3.2-1
