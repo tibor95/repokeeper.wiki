@@ -37,7 +37,9 @@ Note - above directories have to be writeable by a user who will be running repo
 
 ### Command line use
 
-Just run repokeeper, currently only -v switch is available.
+For normal use no flags are needed and possible. Currently there is only one command line argument:
+
+> --dryrun  #it will query the AUR webpage and list what packages would be upgraded
 
 <br>
 
