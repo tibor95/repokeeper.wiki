@@ -50,7 +50,7 @@ You do not need to use command line flags, but still, following ones are availab
 
 <br>
 
-### Configuring the repo in pacman.conf
+### Configuring (adding) the repo in pacman.conf
 
 To have the repo recognized and used by pacman, you need to have following entry:
 
