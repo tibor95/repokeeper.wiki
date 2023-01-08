@@ -37,9 +37,16 @@ Note - above directories have to be writeable by a user who will be running repo
 
 ### Command line use
 
-For normal use no flags are needed and possible. Currently there is only one command line argument:
+You do not need to use command line flags, but still, following ones are available
 
-> --dryrun  #it will query the AUR webpage and list what packages would be upgraded
+```
+  -h, --help     show this help message and exit
+  -v, --version
+  -n, --nodeps   Disable checking and building dependencies from AUR
+  --dryrun       Do not build nor recreate repo index
+  -l, --list     Print content of repo and exit
+```
+
 
 <br>
 
@@ -58,7 +65,27 @@ Where the listed directory must match the one in /etc/repokeeper.conf
 
 ### Handling of outdated packages and packages not/no longer listed in pacman.conf
 
-Repokeeper do not delete them, but will notify and list such files so that you can do it manually. If this feature will be required I will add command lines switch or config file option. Let me know
+Repokeeper do delete old versions of packages but will notify and list such files so that you can do it manually.
+
+### Handling of dependencies
+
+Repokeeper by default recognize dependencies and if they are from AUR (most of them are not of course) he tries to build them.
+Just note, it does not install anything, so you might install built packages manually after each run or repokeeper and re-run it.
+
+### Listing current content of local repo
+```
+repokeeper -l
+* Parsing configuration file...
+
+Content of repository:
+  aften                   0.0.8.3       newest ver. in repo
+  celt                    0.11.3.5      newest ver. in repo
+  dcaenc                  3.1           newest ver. in repo
+  repokeeper              0.3.6.1       
+  repokeeper              0.3.7.1       
+  repokeeper              0.3.8.1       newest ver. in repo
+```
+
 
 <br>
 
@@ -85,8 +112,10 @@ $ repokeeper
 * To use the repo you need following two lines in /etc/pacman.conf
     [local-rk]                          # repository will be named 'local-rk'
     Server = file:///var/repokeeper/repodir
- Also note that all pkg packages present in repodir was put into repo db file, not only those in your config file.
-* Newest versions of packages in your local repository:
- repokeeper-0.3.2.1 epson-inkjet-printer-escpr-1.7.8.1 viber-13.3.1.22.1 gqview-2.0.4.6 clamav-unofficial-sigs-7.0.1.1
-* View the log file /tmp/repokeeper.log for a list of outdated packages [2] or packages not listed in your conf file [0].
+ Check log file /tmp/repokeeper.log for list of all packages and versions in repo
+
+* Following 2 packages had not been built:
+   wxwidgets-common-light HTTP Error 404: Not found [http://aur.archlinux.org/cgit/aur.git/snapshot/wxwidgets-common-light.tar.gz]
+   amule-daemon           makepkg RC: 8
+
 ```
